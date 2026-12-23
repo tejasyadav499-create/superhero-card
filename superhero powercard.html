@@ -1,0 +1,134 @@
+
+<html>
+
+<head>
+   
+    <title>My Superhero Power Cards</title>
+    <style>
+        body {
+            font-family: Verdana, sans-serif;
+            background-color: #141821;
+            color: #f3f4f6;
+            margin: 24px;
+        }
+
+        h1 {
+            margin: 0 0 6px 0;
+            font-size: 26px;
+            color: #facc15;
+        }
+
+        p {
+            margin: 0 0 18px 0;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        button {
+            padding: 10px 18px;
+            font-family: Verdana, sans-serif;
+            font-size: 14px;
+            font-weight: bold;
+            background-color: #facc15;
+            color: #111827;
+            border: none;
+            cursor: pointer;
+            margin-bottom: 18px;
+        }
+
+        #cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .card {
+            width: 240px;
+            background-color: #1f2937;
+            border: 2px solid #facc15;
+            padding: 14px;
+        }
+
+        .card h2 {
+            margin: 0 0 6px 0;
+            font-size: 18px;
+            color: #fde047;
+        }
+
+        .card p {
+            margin: 4px 0;
+            color: #e5e7eb;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My Superhero Power Cards</h1>
+    <p>Batman and allies.</p>
+    <button onclick="showHeroes()">Load Power Cards</button>
+
+    <div id="cards"></div>
+
+    <script>
+        class Superhero {
+            constructor(name, alias, power, city, gadget) {
+                this.name = name;
+                this.alias = alias;
+                this.power = power;
+                this.city = city;
+                this.gadget = gadget;
+            }
+
+            renderCard() {
+                return (
+                    '<div class="card">' +
+                    '<h2>' + this.name + '</h2>' +
+                    '<p><strong>Identity:</strong> ' + this.alias + '</p>' +
+                    '<p><strong>Power:</strong> ' + this.power + '</p>' +
+                    '<p><strong>City:</strong> ' + this.city + '</p>' +
+                    '<p><strong>Signature Gear:</strong> ' + this.gadget + '</p>' +
+                    '</div>'
+                );
+            }
+        }
+
+        function showHeroes() {
+            const batman = new Superhero(
+                "Batman",
+                "Bruce Wayne",
+                "Peak detective intellect & martial arts",
+                "Gotham City",
+                "Grapnel Gun & Batarangs"
+            );
+
+            const nightwing = new Superhero(
+                "Nightwing",
+                "Dick Grayson",
+                "Acrobatics & escrima combat",
+                "Bludhaven",
+                "Wingdings"
+            );
+
+            const oracle = new Superhero(
+                "Oracle",
+                "Barbara Gordon",
+                "Master hacker & tactical analyst",
+                "Gotham City",
+                "Belfry Network"
+            );
+
+            const heroes = [batman, nightwing, oracle];
+            const container = document.getElementById("cards");
+            container.innerHTML = "";
+
+            for (let i = 0; i < heroes.length; i++) {
+                container.innerHTML += heroes[i].renderCard();
+            }
+        }
+    </script>
+
+</body>
+
+</html>
